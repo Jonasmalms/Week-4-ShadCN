@@ -1,18 +1,11 @@
 import Link from "next/link"
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card"
+import europeFlag from "../../Assets/europe.png"
+import australiaFlag from "../../Assets/australia.png"
+import canadaFlag from "../../Assets/canada.png"
+import unitedKingdomFlag from "../../Assets/united-kingdom.png"
+import { CurrencyCardCarousel } from "@/components/currency-card-carousel"
 import { Button } from "@/components/ui/button"
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu"
-import { ArrowUpCircle, PlusCircle, ChevronDown } from "lucide-react"
+import { ArrowUpCircle, PlusCircle } from "lucide-react"
 
 /**
  * DESIGNER NOTE: Wise-style dashboard — layout and structure only.
@@ -26,10 +19,10 @@ import { ArrowUpCircle, PlusCircle, ChevronDown } from "lucide-react"
  */
 
 const CURRENCY_ACCOUNTS = [
-  { code: "EUR", label: "EUR", accountId: "51568", balance: "1.00", flag: "🇪🇺" },
-  { code: "AUD", label: "AUD", accountId: "30779", balance: "0.00", flag: "🇦🇺" },
-  { code: "CAD", label: "CAD", accountId: "15376", balance: "0.00", flag: "🇨🇦" },
-  { code: "GBP", label: "GBP", accountId: "13159", balance: "0.00", flag: "🇬🇧" },
+  { code: "EUR", label: "EUR", accountId: "51568", balance: "10.00", flag: europeFlag },
+  { code: "AUD", label: "AUD", accountId: "30779", balance: "02.00", flag: australiaFlag },
+  { code: "CAD", label: "CAD", accountId: "15376", balance: "12.00", flag: canadaFlag },
+  { code: "GBP", label: "GBP", accountId: "13159", balance: "25.00", flag: unitedKingdomFlag },
 ]
 
 const RECENT_TRANSACTIONS = [
@@ -40,51 +33,30 @@ const RECENT_TRANSACTIONS = [
 
 export default function Home() {
   return (
-    <div className="flex flex-1 flex-col gap-8 p-6">
-      {/* Total balance + actions */}
-      <section className="space-y-4">
-        <h2 className="text-sm font-medium text-muted-foreground">Total balance</h2>
-        <p className="text-3xl font-bold tracking-tight">1.00 EUR</p>
-        <div className="flex flex-wrap gap-2">
-          <Button size="sm" className="bg-primary text-primary-foreground hover:bg-primary/90">
-            Send
-          </Button>
-          <Button size="sm" className="bg-primary text-primary-foreground hover:bg-primary/90">
-            Add money
-          </Button>
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button size="sm" variant="outline" className="gap-1">
-                Request
-                <ChevronDown className="size-4" />
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="start">
-              <DropdownMenuItem>Request from bank account</DropdownMenuItem>
-              <DropdownMenuItem>Request from card</DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
-        </div>
-      </section>
+    <div className="mx-auto flex w-full max-w-[976px] flex-1 flex-col px-6 pb-6 pt-14">
+      <div className="flex flex-col gap-8">
+        {/* Total balance + actions */}
+        <section className="space-y-4">
+          <p className="text-sm font-medium text-muted-foreground">Total balance</p>
+          <h2 className="text-3xl font-bold tracking-tight">20.00 EUR</h2>
+          <div className="flex flex-wrap gap-2 ">
+            <Button size="sm" variant="default">
+              Send
+            </Button>
+            <Button size="sm" variant="secondary">
+              Add money
+            </Button>
+            <Button size="sm" variant="secondary">
+              Request money
+            </Button>
+          </div>
+        </section>
 
-      {/* Currency account cards */}
-      <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {CURRENCY_ACCOUNTS.map((account) => (
-          <Card key={account.code} className="bg-muted/50">
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <span className="text-lg" aria-hidden>{account.flag}</span>
-              <CardTitle className="text-base font-medium">{account.label}</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-1">
-              <p className="text-xs text-muted-foreground">Account - {account.accountId}</p>
-              <p className="text-2xl font-bold">{account.balance}</p>
-            </CardContent>
-          </Card>
-        ))}
-      </section>
+        <CurrencyCardCarousel accounts={CURRENCY_ACCOUNTS} />
+      </div>
 
       {/* Recent transactions */}
-      <section className="space-y-4">
+      <section className="mt-14 space-y-4">
         <div className="flex items-center justify-between">
           <h2 className="text-lg font-semibold">Transactions</h2>
           <Link
@@ -94,7 +66,7 @@ export default function Home() {
             See all
           </Link>
         </div>
-        <ul className="divide-y divide-border rounded-lg border bg-card">
+        <ul className="divide-y divide-border rounded-lg">
           {RECENT_TRANSACTIONS.map((tx) => (
             <li key={tx.id} className="flex items-center gap-4 px-4 py-3">
               <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-muted">
@@ -116,7 +88,7 @@ export default function Home() {
       </section>
 
       {/* Footer */}
-      <footer className="mt-auto pt-4">
+      <footer className="mt-8 pt-4">
         <p className="text-xs text-muted-foreground">
           Provided by Wise Assets Europe
         </p>
